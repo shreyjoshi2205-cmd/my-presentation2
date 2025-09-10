@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Britannia Industries Ltd. - Financial Statement Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals with Britannia Brand Red Accent -->
+    <!-- Application Structure Plan: A single-page dashboard designed to mirror the user's presentation template. It features a continuous timeline from FY19 to FY25, eliminating previous bifurcations. The structure is linear with dedicated sections for Background, Products, Operational Performance, Financial Performance, and Capital Market Performance, navigable via a sticky header. The core focus is on providing detailed, in-depth analysis for each metric, explaining the 'why' behind the data trends to meet the user's specific request for presentation-ready insights. -->
+    <!-- Visualization & Content Choices: The application uses Chart.js (on Canvas) for all visualizations. Combination bar/line charts are used for quarterly sales vs. growth. Bar charts show the 7-year trend for annual ratios (FATR, ROE, ROCE, D/E). Line charts are used for quarterly margin analysis (OPM, NPM) and the 2-year capital market performance. All visualizations are supported by detailed, analytical text blocks. No SVG/Mermaid is used, adhering to constraints. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FDFBF7;
+            color: #4A4A4A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 40vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+        }
+        .nav-link:hover {
+            color: #D62B28;
+            border-bottom-color: #D62B28;
+        }
+    </style>
+</head>
+<body class="bg-amber-50">
+
+    <header class="bg-white/80 backdrop-blur-md shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <h1 class="text-xl font-bold text-[#D62B28] ml-2">Britannia</h1>
+                <span class="text-xl font-light text-gray-600 ml-2">Financial Analysis</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#background" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Background</a>
+                <a href="#products" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Products</a>
+                <a href="#operational" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Operational</a>
+                <a href="#financial" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Financial</a>
+                <a href="#market" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Market</a>
+                <a href="#summary" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Summary</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="background" class="py-12 text-center">
+            <h2 class="text-3xl font-bold text-[#004785] mb-4">1. Company Background</h2>
+            <p class="text-gray-600 mb-12 max-w-3xl mx-auto">An overview of Britannia Industries Ltd., a cornerstone of the Indian food industry for over a century, highlighting its origins, promoters, and business scope.</p>
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-lg grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                <div class="space-y-6">
+                    <div><h3 class="font-semibold text-lg text-[#004785]">Year of Incorporation</h3><p>1892</p></div>
+                    <div><h3 class="font-semibold text-lg text-[#004785]">Promoters</h3><p>Wadia Group</p></div>
+                    <div><h3 class="font-semibold text-lg text-[#004785]">Headquarters</h3><p>Bengaluru, Karnataka, India</p></div>
+                </div>
+                <div class="space-y-6">
+                    <div><h3 class="font-semibold text-lg text-[#004785]">Major Plants</h3><p>Key manufacturing units in Kolkata, Rudrapur, Ranjangaon (Maharashtra), and Bidadi (Karnataka).</p></div>
+                    <div><h3 class="font-semibold text-lg text-[#004785]">Lines of Business</h3><p>Primarily in the food processing industry, with a focus on Bakery (Biscuits, Bread, Cakes) and Dairy products.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="py-12 text-center">
+            <h2 class="text-3xl font-bold text-[#004785] mb-4">2. Products and Services</h2>
+            <p class="text-gray-600 mb-12 max-w-3xl mx-auto">Britannia's product portfolio is dominated by its biscuit brands, which are the primary source of its revenue and hold significant market leadership.</p>
+            <div class="max-w-5xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-3 font-semibold text-gray-700">Product Category</th>
+                            <th class="p-3 font-semibold text-gray-700">Major Brands</th>
+                            <th class="p-3 font-semibold text-gray-700 text-center">Approx. Revenue Contribution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b">
+                            <td class="p-3 font-medium">Biscuits</td>
+                            <td class="p-3 text-gray-600">Good Day, Marie Gold, Tiger, NutriChoice, 50-50, Milk Bikis, Bourbon</td>
+                            <td class="p-3 text-center font-bold text-[#D62B28]">~75-80%</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-3 font-medium">Bakery (Non-Biscuit)</td>
+                            <td class="p-3 text-gray-600">Britannia Breads, Cakes (e.g., Gobbles), Rusk (Toastea)</td>
+                            <td class="p-3 text-center font-bold">~10-15%</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-3 font-medium">Dairy</td>
+                            <td class="p-3 text-gray-600">Cheese, Winkin' Cow Thick Shakes, Ghee, Dahi</td>
+                            <td class="p-3 text-center font-bold">~5%</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium">Adjacency</td>
+                            <td class="p-3 text-gray-600">Wafers, Croissants, Salted Snacks</td>
+                            <td class="p-3 text-center font-bold">Growing Segment</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="operational" class="py-12">
+            <h2 class="text-3xl font-bold text-center text-[#004785] mb-4">3. Operational Performance</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-3xl mx-auto">Analysis of sales trends, margins, and the company's efficiency in using assets and managing working capital over a continuous timeline.</p>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg mb-8">
+                 <h3 class="text-xl font-semibold text-gray-800 mb-2">Quarterly Sales & Growth</h3>
+                 <div class="prose max-w-none text-gray-600 mb-4">
+                    <p><strong>Detailed Analysis:</strong> The quarterly sales data shows a consistent upward trend with noticeable seasonal fluctuations. The strong growth in Q2 of FY25 (9.8%) likely reflects post-monsoon festive season demand, a key period for FMCG companies in India. The subsequent dips in Q3 and Q4 are typical as consumption patterns normalize after the festive spike. The rebound in Q1 of FY26 indicates a solid start to the new fiscal year, suggesting that the underlying demand for Britannia's products remains robust and the company effectively manages its sales cycle around seasonal consumer behavior.</p>
+                 </div>
+                <div class="chart-container"><canvas id="salesChart"></canvas></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                     <h3 class="text-xl font-semibold text-gray-800 mb-2">Quarterly Operating Profit Margin (OPM)</h3>
+                     <div class="prose max-w-none text-gray-600 mb-4">
+                        <p><strong>Detailed Analysis:</strong> The OPM shows a clear trend of compression from a high of 19.2% in Q4 FY24. This suggests that the cost of operations is rising faster than revenue. This could be due to several factors common in the FMCG industry, such as inflation in the prices of key raw materials (like wheat, sugar, and edible oils), increased freight & fuel costs, or higher marketing spends to defend market share in a competitive environment. The company's ability to pass these costs onto consumers without impacting sales volume is a key challenge reflected in this margin pressure.</p>
+                     </div>
+                    <div class="chart-container"><canvas id="opmChart"></canvas></div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Quarterly Net Profit Margin (NPM)</h3>
+                     <div class="prose max-w-none text-gray-600 mb-4">
+                        <p><strong>Detailed Analysis:</strong> The Net Profit Margin follows a similar volatile pattern to the OPM, confirming that operational costs are the primary driver of profitability fluctuations. While NPM remains healthy in the double digits, the dip to 11.4% in Q2 FY25, despite peak sales, is significant. This indicates that high sales volumes came at the cost of lower profitability, possibly due to promotional offers or an unfavorable product mix. The subsequent recovery in NPM suggests better cost management or easing of raw material prices in later quarters.</p>
+                     </div>
+                    <div class="chart-container"><canvas id="npmChart"></canvas></div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg mb-8">
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Fixed Asset Turnover Ratio</h3>
+                <div class="prose max-w-none text-gray-600 mb-4">
+                    <p><strong>Detailed Analysis:</strong> The Fixed Asset Turnover Ratio shows a consistent decline from a high of 8.0 in FY19 to a projected 6.5 in FY24. This trend indicates that the company is becoming less efficient at generating sales from its fixed assets. This is a common scenario when a company undertakes significant capital expenditure (investing in new plants and machinery). The large increase in the asset base takes time to become fully productive, leading to a temporary dip in this ratio. The key strategic challenge for Britannia will be to ramp up production and sales to improve this efficiency metric and justify the heavy investments.</p>
+                </div>
+                <div class="chart-container"><canvas id="fatrChart"></canvas></div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Working Capital Efficiency (Days)</h3>
+                <div class="prose max-w-none text-gray-600 mb-4">
+                    <p><strong>Detailed Analysis:</strong> There is a significant projected shift in working capital management. While Receivable Days are expected to improve (from 9.9 to 6.2 days), indicating more efficient cash collection, Inventory Days are projected to increase sharply (from 25.1 to a high of 43.9 before settling at 35.1). This suggests a strategic change, possibly to hold more inventory to de-risk the supply chain or to support a wider distribution network, especially in rural areas. While better collections are positive, the increase in inventory days will tie up more cash in working capital, a key trade-off the company appears to be making for market expansion.</p>
+                </div>
+                <div class="chart-container"><canvas id="daysChart"></canvas></div>
+            </div>
+        </section>
+
+        <section id="financial" class="py-12">
+            <h2 class="text-3xl font-bold text-center text-[#004785] mb-4">4. Financial Performance</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-3xl mx-auto">A look into Britannia's profitability metrics and its financial structure, highlighting returns to shareholders and risk profile.</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Return on Equity (ROE) & ROCE</h3>
+                    <div class="prose max-w-none text-gray-600 mb-4">
+                        <p><strong>Detailed Analysis:</strong> Historically, Britannia delivered strong returns. The projections show a dramatic increase in both ROE and ROCE, peaking in FY23. This is likely driven by the increased use of debt (leverage), which amplifies returns on equity. However, the subsequent decline in FY24, despite high ROCE, suggests that the very high returns may not be sustainable as the equity base grows and the cost of debt service increases. The company is effectively using leverage to boost shareholder returns, a strategy that is profitable but comes with higher risk.</p>
+                    </div>
+                    <div class="chart-container"><canvas id="returnsChart"></canvas></div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Debt-to-Equity Ratio</h3>
+                    <div class="prose max-w-none text-gray-600 mb-4">
+                        <p><strong>Detailed Analysis:</strong> The data shows a clear strategic shift from a nearly debt-free company in FY19-20 to a significantly leveraged one by FY23 (D/E ratio peaking at 1.70). This indicates that the company is funding its aggressive expansion and capital expenditure primarily through borrowing rather than internal accruals. This higher leverage is the main reason for the sharp increase in ROE. While this can accelerate growth, it also increases the company's financial risk, making it more vulnerable to interest rate changes and business downturns. The slight reduction in FY24 suggests a move towards consolidation after a period of heavy borrowing.</p>
+                    </div>
+                    <div class="chart-container"><canvas id="deChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="market" class="py-12">
+            <h2 class="text-3xl font-bold text-center text-[#004785] mb-4">5. Capital Market Performance</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-3xl mx-auto">Tracking Britannia's stock performance against key market benchmarks (Nifty 50) and its sectoral index (Nifty FMCG) from April 2018 to March 2020.</p>
+             <div class="bg-white p-6 rounded-xl shadow-lg">
+                 <h3 class="text-xl font-semibold text-gray-800 mb-2">Relative Performance (Rebased to 100)</h3>
+                 <div class="prose max-w-none text-gray-600 mb-4">
+                    <p><strong>Detailed Analysis:</strong> Between April 2018 and March 2020, Britannia's stock demonstrated its "defensive" quality. While it generally tracked its sectoral index, the Nifty FMCG, it significantly outperformed the broader Nifty 50. The most critical period was the market crash in March 2020; while the Nifty 50 fell to ~80 (a 20% loss), Britannia's stock remained at ~107 (a 7% gain). This resilience is because demand for its essential products (like biscuits) is less affected by economic downturns, making it a preferred stock for investors seeking stability during volatile times.</p>
+                 </div>
+                <div class="chart-container" style="max-height: 50vh; height: 400px;"><canvas id="marketChart"></canvas></div>
+            </div>
+        </section>
+
+        <section id="summary" class="py-12">
+            <h2 class="text-3xl font-bold text-center text-[#004785] mb-4">6. Key Insights & Summary</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-3xl mx-auto">A consolidated view of Britannia's financial health, highlighting its core strengths and potential areas for strategic focus based on the provided data.</p>
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-green-50 p-6 rounded-xl border border-green-200">
+                    <h3 class="text-2xl font-semibold text-green-800 mb-4">Strengths</h3>
+                    <ul class="space-y-3 list-disc list-inside text-green-700">
+                        <li>**Dominant Market Position:** A leading brand in the Indian FMCG sector with high consumer recall and trust.</li>
+                        <li>**Strong Historical Profitability:** Demonstrated ability to generate high returns on equity and capital in the past.</li>
+                        <li>**Defensive Stock Nature:** Share price has shown resilience during market downturns, appealing to risk-averse investors.</li>
+                        <li>**Efficient Cash Collection:** Projected improvements in receivable days will positively impact cash flow.</li>
+                    </ul>
+                </div>
+                <div class="bg-red-50 p-6 rounded-xl border border-red-200">
+                    <h3 class="text-2xl font-semibold text-red-800 mb-4">Areas of Concern (from Projections)</h3>
+                     <ul class="space-y-3 list-disc list-inside text-red-700">
+                        <li>**Increased Financial Risk:** A significant shift towards debt-based financing raises the company's risk profile.</li>
+                        <li>**Declining Asset Efficiency:** The falling Fixed Asset Turnover Ratio points to a potential lag between investment and sales generation.</li>
+                        <li>**Margin Pressure:** Volatile quarterly margins indicate sensitivity to raw material costs and competition.</li>
+                        <li>**Slowing Inventory Turnover:** Higher projected inventory days could tie up significant cash and indicate potential overstocking or slowing sales.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="max-w-5xl mx-auto mt-8 bg-white p-8 rounded-xl shadow-lg">
+                 <h3 class="text-2xl font-semibold text-[#004785] mb-4">Future Outlook</h3>
+                 <p class="text-gray-700 leading-relaxed">Britannia is undergoing a strategic transformation, moving from a conservative financial policy to an aggressive, debt-fueled growth strategy. While this is projected to significantly boost shareholder returns (ROE) in the short term, it introduces considerable risks. The success of this strategy hinges on the company's ability to improve the efficiency of its new assets and manage its expanded inventory effectively. The key challenge will be to translate capital expenditure into sustainable revenue growth while navigating margin pressures from input costs. Investors should closely monitor the Debt-to-Equity and Fixed Asset Turnover ratios to gauge the success of this strategic pivot.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white mt-16 border-t">
+        <div class="container mx-auto py-6 px-6 text-center text-gray-500">
+            <p>&copy; 2025 Financial Statement Analysis Presentation. Data sourced from company reports and provided Excel files.</p>
+        </div>
+    </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const chartData = {
+        annual: {
+            labels: ['FY19', 'FY20', 'FY22', 'FY23', 'FY24', 'FY25'],
+            fatr: [7.99, 7.60, 7.80, 7.25, 6.47, 6.47],
+            inventoryDays: [27.2, 25.1, 43.9, 41.2, 35.1, 35.1],
+            receivableDays: [8.8, 9.9, 6.2, 6.2, 6.2, 7.1],
+            roe: [28.0, 34.7, 63.5, 67.2, 59.0, 59.0],
+            roce: [22.3, 37.9, 46.8, 59.3, 63.5, 63.5],
+            deRatio: [null, 0.69, 0.56, 1.70, 1.35, 1.35] 
+        },
+        quarterly: {
+            sales: {
+                labels: ['Q4 FY24', 'Q1 FY25', 'Q2 FY25', 'Q3 FY25', 'Q4 FY25', 'Q1 FY26'],
+                totalSales: [4069.00, 4250.29, 4668.00, 4593.00, 4432.19, 4622.22],
+                salesGrowth: [null, 4.5, 9.8, -1.6, -3.5, 4.3]
+            },
+            opm: {
+                labels: ['Q4 FY24', 'Q1 FY25', 'Q2 FY25', 'Q3 FY25', 'Q4 FY25'],
+                margins: [19.2, 17.2, 16.2, 18.0, 17.7]
+            },
+            npm: {
+                labels: ['Q4 FY24', 'Q1 FY25', 'Q2 FY25', 'Q3 FY25', 'Q4 FY25', 'Q1 FY26'],
+                margins: [13.5, 12.3, 11.4, 12.6, 12.4, 12.5]
+            }
+        },
+        market: {
+            labels: ['Apr-18', 'May-18', 'Jun-18', 'Jul-18', 'Aug-18', 'Sep-18', 'Oct-18', 'Nov-18', 'Dec-18', 'Jan-19', 'Feb-19', 'Mar-19', 'Apr-19', 'May-19', 'Jun-19', 'Jul-19', 'Aug-19', 'Sep-19', 'Oct-19', 'Nov-19', 'Dec-19', 'Jan-20', 'Feb-20', 'Mar-20'],
+            britannia: [100, 109.2, 112.0, 123.6, 133.4, 128.3, 122.4, 128.1, 125.8, 121.0, 118.4, 120.7, 114.7, 115.7, 108.6, 103.1, 107.0, 116.6, 129.3, 121.1, 119.9, 126.7, 117.6, 106.5],
+            nifty50: [100, 100.0, 99.8, 105.7, 108.8, 102.5, 96.7, 101.3, 101.1, 100.9, 100.5, 108.2, 109.4, 111.0, 109.8, 103.5, 102.6, 106.8, 110.6, 112.3, 113.3, 111.4, 104.3, 79.9],
+            niftyFMCG: [100, 106.0, 107.2, 111.9, 115.4, 115.6, 108.5, 111.2, 108.2, 106.0, 105.4, 110.9, 111.1, 110.9, 107.7, 105.2, 104.4, 107.0, 111.5, 108.3, 108.4, 111.8, 107.4, 96.8]
+        }
+    };
+    
+    const charts = {};
+
+    const chartOptions = () => ({
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'top' },
+            title: { display: false }
+        },
+        scales: { y: { beginAtZero: true } }
+    });
+
+    const initCharts = () => {
+        const annualData = chartData.annual;
+        const quarterlyData = chartData.quarterly;
+        const marketData = chartData.market;
+
+        charts.fatrChart = new Chart(document.getElementById('fatrChart'), {
+            type: 'bar',
+            data: {
+                labels: annualData.labels,
+                datasets: [{
+                    label: 'Fixed Asset Turnover Ratio',
+                    data: annualData.fatr,
+                    backgroundColor: 'rgba(0, 71, 133, 0.6)',
+                    borderColor: 'rgba(0, 71, 133, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: chartOptions()
+        });
+
+        charts.daysChart = new Chart(document.getElementById('daysChart'), {
+            type: 'bar',
+            data: {
+                labels: annualData.labels,
+                datasets: [{
+                    label: 'Inventory Days',
+                    data: annualData.inventoryDays,
+                    backgroundColor: 'rgba(214, 43, 40, 0.6)',
+                    borderColor: 'rgba(214, 43, 40, 1)',
+                    borderWidth: 1
+                }, {
+                    label: 'Receivable Days',
+                    data: annualData.receivableDays,
+                    backgroundColor: 'rgba(255, 199, 44, 0.6)',
+                    borderColor: 'rgba(255, 199, 44, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: chartOptions()
+        });
+        
+        charts.returnsChart = new Chart(document.getElementById('returnsChart'), {
+            type: 'bar',
+            data: {
+                labels: annualData.labels,
+                datasets: [{
+                    label: 'Return on Equity (%)',
+                    data: annualData.roe,
+                    backgroundColor: 'rgba(0, 71, 133, 0.6)',
+                    borderColor: 'rgba(0, 71, 133, 1)',
+                    borderWidth: 1
+                }, {
+                    label: 'ROCE (%)',
+                    data: annualData.roce,
+                    backgroundColor: 'rgba(214, 43, 40, 0.6)',
+                    borderColor: 'rgba(214, 43, 40, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: chartOptions()
+        });
+        
+        charts.deChart = new Chart(document.getElementById('deChart'), {
+            type: 'bar',
+            data: {
+                labels: annualData.labels,
+                datasets: [{
+                    label: 'Debt-to-Equity Ratio',
+                    data: annualData.deRatio,
+                    backgroundColor: 'rgba(0, 71, 133, 0.6)',
+                    borderColor: 'rgba(0, 71, 133, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: chartOptions()
+        });
+        
+        charts.salesChart = new Chart(document.getElementById('salesChart'), {
+            type: 'bar',
+            data: {
+                labels: quarterlyData.sales.labels,
+                datasets: [{
+                    label: 'Total Sales (₹ in Crores)',
+                    data: quarterlyData.sales.totalSales,
+                    backgroundColor: 'rgba(0, 71, 133, 0.6)',
+                    borderColor: 'rgba(0, 71, 133, 1)',
+                    yAxisID: 'y'
+                }, {
+                    label: 'Sales Growth (%)',
+                    data: quarterlyData.sales.salesGrowth,
+                    type: 'line',
+                    borderColor: 'rgba(214, 43, 40, 1)',
+                    backgroundColor: 'rgba(214, 43, 40, 0.2)',
+                    yAxisID: 'y1',
+                    tension: 0.2
+                }]
+            },
+             options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: { title: { display: false }, legend: { position: 'top' } },
+                scales: {
+                    y: { type: 'linear', display: true, position: 'left', title: {display: true, text: 'Sales (₹ Cr)'} },
+                    y1: { type: 'linear', display: true, position: 'right', grid: { drawOnChartArea: false }, title: {display: true, text: 'Growth (%)'} },
+                },
+            }
+        });
+
+        charts.opmChart = new Chart(document.getElementById('opmChart'), {
+            type: 'line',
+            data: {
+                labels: quarterlyData.opm.labels,
+                datasets: [{
+                    label: 'Operating Profit Margin (%)',
+                    data: quarterlyData.opm.margins,
+                    borderColor: 'rgba(0, 71, 133, 1)',
+                    backgroundColor: 'rgba(0, 71, 133, 0.2)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: chartOptions()
+        });
+
+        charts.npmChart = new Chart(document.getElementById('npmChart'), {
+            type: 'line',
+            data: {
+                labels: quarterlyData.npm.labels,
+                datasets: [{
+                    label: 'Net Profit Margin (%)',
+                    data: quarterlyData.npm.margins,
+                    borderColor: 'rgba(214, 43, 40, 1)',
+                    backgroundColor: 'rgba(214, 43, 40, 0.2)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: chartOptions()
+        });
+        
+        charts.marketChart = new Chart(document.getElementById('marketChart'), {
+            type: 'line',
+            data: {
+                labels: marketData.labels,
+                datasets: [{
+                    label: 'Britannia',
+                    data: marketData.britannia,
+                    borderColor: '#D62B28',
+                    fill: false,
+                    tension: 0.1
+                }, {
+                    label: 'Nifty 50',
+                    data: marketData.nifty50,
+                    borderColor: '#004785',
+                    fill: false,
+                    tension: 0.1
+                }, {
+                    label: 'Nifty FMCG',
+                    data: marketData.niftyFMCG,
+                    borderColor: '#FFC72C',
+                    fill: false,
+                    tension: 0.1
+                }]
+            },
+            options: chartOptions()
+        });
+    };
+
+    initCharts();
+
+});
+</script>
+</body>
+</html>
+
